@@ -140,6 +140,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(-
 #edB{grid-template-columns:repeat(7,1fr)!important}
 #edB button{font-size:12px;padding:0}
 #edB button:first-child{grid-column:span 2}
+#so{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;justify-content:safe center;gap:8px;padding:14px;overflow:auto;background:#1f1419f8;color:#fff;font:700 14px system-ui,sans-serif;text-align:center}
+#so,#so *{touch-action:pan-y}
+#soList{display:flex;flex-direction:column;gap:8px}
+#soList div{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;background:#fff1;border-radius:10px;padding:6px;text-align:left}
+#so button{min-height:40px;padding:0 10px;border:0;border-radius:8px;background:#5f5658;color:#fff;font:700 13px system-ui,sans-serif}
+#so button:disabled{opacity:.3}
 </style>
 </head>
 <body>
@@ -197,6 +203,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(-
     <button class="btn oli" id="bBass">BAJO</button>
     <button class="btn mag" id="bEdit">EDITAR</button>
     <button class="btn oli" id="bEco">ECO</button>
+    <button class="btn mag" id="bSongs">GUARDAR</button>
   </div>
   <label class="bri">BRILLO<input type="range" id="bri" min="-2" max="2" step="0.1" value="0"></label>
 
@@ -208,6 +215,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(-
 </div>
 
 <div id="ed"><span id="edT"></span><div id="edN"></div><div id="edQ"></div><div id="edI"></div><span>BAJO</span><div id="edB"></div><div id="edO" style="grid-template-columns:repeat(3,1fr)"></div><div><button id="edA">AUTO</button><button id="edAll">TODO AUTO</button><button id="edOk" style="grid-column:span 2">LISTO</button></div></div>
+
+<div id="so"><span>MIS PROGRESIONES</span><div id="soList"></div><button id="soOk">CERRAR</button></div>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -565,6 +574,33 @@ $('#bEdit').addEventListener('pointerdown',()=>{
   if(editing)[...held.keys()].forEach(release);
   flash(editing?'TOCA PAD':'LISTO');
 });
+
+/* ---------- progresiones guardadas ---------- */
+let songs=[],ask=-1;
+try{songs=JSON.parse(localStorage.getItem('chordlab-songs'))||[]}catch(e){}
+function paintSongs(){
+  const box=$('#soList');box.textContent='';
+  for(let i=0;i<8;i++){
+    const g=songs[i],row=document.createElement('div'),t=document.createElement('span');
+    t.textContent=(i+1)+'. '+(g?g.names:'(vacío)');
+    const btn=(text,fn)=>{const b=document.createElement('button');b.textContent=text;b.addEventListener('click',fn);return b};
+    const save=btn(ask===i?'¿CAMBIAR?':'GUARDAR',()=>{
+      if(g&&ask!==i){ask=i;paintSongs();return} // no borrar sin confirmar
+      ask=-1;
+      songs[i]={key:S.key,mode:S.mode,custom:JSON.parse(JSON.stringify(S.custom)),names:padEls.map((p,d)=>cname(d,'')).join('  ')};
+      try{localStorage.setItem('chordlab-songs',JSON.stringify(songs))}catch(e){}
+      paintSongs();
+    });
+    const load=btn('CARGAR',()=>{
+      S.key=g.key;S.mode=g.mode;S.custom=JSON.parse(JSON.stringify(g.custom));
+      $('#so').style.display='none';flash('CARGADA '+(i+1));
+    });
+    load.disabled=!g;
+    row.append(t,save,load);box.appendChild(row);
+  }
+}
+$('#bSongs').addEventListener('click',()=>{ask=-1;[...held.keys()].forEach(release);paintSongs();$('#so').style.display='flex'});
+$('#soOk').addEventListener('click',()=>{$('#so').style.display='none'});
 
 /* ---------- teclado (teste no PC) ---------- */
 addEventListener('keydown',e=>{if(e.repeat)return;const n=+e.key;if(n>=1&&n<=7)press('k'+n,n-1)});
