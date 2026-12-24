@@ -81,21 +81,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(-
 #ed div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 #ed button{min-height:46px;border:0;border-radius:10px;background:#5f5658;color:#fff;font:700 15px system-ui,sans-serif}
 #ed button.on{background:#bccd3c;color:#1f2608}
-/* radio antigua */
-#unit.radio{background:repeating-linear-gradient(92deg,#0000 0 7px,#0002 7px 9px),linear-gradient(160deg,#7a4a26,#3d2212);color:#f3d9a4;border:4px solid #b8903f;border-radius:44% 44% 18px 18px/9% 9% 18px 18px}
-.radio .upper,.radio .pads,.radio .ctl{background:#0004;border:2px solid #b8903f99}
-.radio .visor{background:#2a1604;color:#ffb12e;border-color:#b8903f}
-.radio #scope{filter:hue-rotate(-30deg)}
-.radio .pad,.radio .ext .btn,.radio .ctl .btn{background:radial-gradient(circle at 50% 25%,#f4dc95,#a87c2c);color:#2b1606;box-shadow:0 4px 0 #5a3d10}
-.radio .pad{border-radius:45% 45% 14px 14px}
-.radio .pad.on,.radio .ext .btn.on{background:#ffb12e;color:#2b1606}
-/* consola espacial */
-#unit.space{background:linear-gradient(160deg,#1b2a52,#070b18);color:#dbe6ff;border:2px solid #6d84bd;border-radius:14px}
-.space .upper,.space .pads,.space .ctl{background:#ffffff0a;border:1px solid #6d84bd88;border-radius:8px}
-.space .visor{background:#050814;color:#ff9a3c;border-color:#6d84bd;border-radius:6px}
-.space #scope{filter:hue-rotate(-40deg)}
-.space .pad,.space .ext .btn,.space .ctl .btn{background:linear-gradient(145deg,#dfe6f2,#6f7f9f 55%,#aab6cc);color:#0b1228;border-radius:6px;box-shadow:0 4px 0 #2b3550}
-.space .pad.on,.space .ext .btn.on{background:#ff8a1f;color:#1a0c00;box-shadow:0 0 14px #ff8a1f}
 #box{display:contents}
 /* tema crema */
 #unit.crema{background:#0b0d0c;padding:calc(var(--u)*2);gap:calc(var(--u)*2);color:#3a3a34;border-radius:calc(var(--u)*4)}
@@ -128,7 +113,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(-
 .crema input[type=range]::-webkit-slider-thumb{background:#e6dfce}
 .ext,.bri{display:none!important}
 .more .ext{display:grid!important}
-.more .bri{display:flex!important}
+.more .bri{display:grid!important}
 #unit:not(.more) .row{max-height:calc(var(--u)*46)}
 #unit:not(.more) .pad{font-size:calc(var(--u)*5.6)}
 #ed,#ed *{touch-action:pan-y}
@@ -146,10 +131,42 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(-
 #soList div{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;background:#fff1;border-radius:10px;padding:6px;text-align:left}
 #so button{min-height:40px;padding:0 10px;border:0;border-radius:8px;background:#5f5658;color:#fff;font:700 13px system-ui,sans-serif}
 #so button:disabled{opacity:.3}
+/* editor crema */
+#ed{background:#2a2224!important;padding:8px!important;justify-content:flex-start!important}
+#ed .case{display:flex;flex-direction:column;gap:5px;margin:auto 0;width:100%;max-width:440px;align-self:center;padding:14px 10px;border:6px solid #0e0e0e;border-radius:24px;color:#1a1a16;font:600 11px ui-monospace,monospace;letter-spacing:1px;
+ background:radial-gradient(circle at 12px 12px,#222 0 5px,#0000 6px),radial-gradient(circle at calc(100% - 12px) 12px,#222 0 5px,#0000 6px),#e6e0cf}
+#ed .lcd{display:block;align-self:center;width:72%;padding:14px 4px;margin-bottom:2px;border-radius:14px;border:3px solid #555;background:#09150e;color:#b4f0c4;text-shadow:0 0 8px #6fd89088}
+#ed .lcd small{display:block;opacity:.7;font-size:11px}
+#ed .lcd b{display:block;font-size:30px;letter-spacing:0;white-space:nowrap}
+#ed .lcd b.largo{font-size:23px}
+#ed .case div:not(.lcd){gap:5px}
+#ed .case button{min-height:clamp(30px,5.2vh,44px);padding:0 2px;border-radius:8px;background:#f6f1e3;color:#14140f;font:700 13px system-ui,sans-serif;box-shadow:inset 0 1px 0 #fff,0 3px 0 #c6beaa}
+#ed .case button.on{background:#7fa882;color:#fff;box-shadow:inset 0 0 0 2px #5d8462,0 3px 0 #c6beaa}
+#ed fieldset{border:1.5px solid #aaa28f;border-radius:12px;padding:4px 6px 8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+#ed legend{padding:0 8px;margin:0 auto}
+#ed .end{display:grid!important;grid-template-columns:repeat(3,1fr)!important;margin-top:3px}
+#edI{grid-template-columns:repeat(4,1fr)!important}
+#edO{grid-template-columns:repeat(3,1fr)!important}
+/* pads más altos, botones agrupados, barras alineadas y luz */
+#unit.crema .row{flex:1;max-height:none}
+#unit.crema .pads{display:flex;flex-direction:column}
+.crema .pad{position:relative}
+.crema .pad .nm small{display:block;font-size:calc(var(--u)*3.2);opacity:.65;text-align:center}
+.crema .pad.on::before{content:"";position:absolute;top:8px;left:32%;right:32%;height:4px;border-radius:2px;background:#35e07f;box-shadow:0 0 8px 2px #35e07f}
+.crema .ext{border:1.5px solid #9d968666;border-radius:calc(var(--u)*3);padding:calc(var(--u)*1.6)}
+#unit.crema .vol,#unit.crema .bri{display:grid;grid-template-columns:calc(var(--u)*14) 1fr;column-gap:calc(var(--u)*2);align-items:center;padding:0 calc(var(--u)*6);font-size:calc(var(--u)*2.1);font-weight:700}
+#unit.crema:not(.more) .bri{display:none}
+.crema .vol input{width:100%;min-width:0}
+.crema .vol #volTxt{grid-column:2;text-align:center}
+#so{background:#2a2224!important;padding:8px!important;justify-content:flex-start!important}
+#so .case{display:flex;flex-direction:column;gap:8px;margin:auto 0;width:100%;max-width:440px;align-self:center;padding:16px 10px;border:6px solid #0e0e0e;border-radius:24px;color:#1a1a16;font:700 13px ui-monospace,monospace;
+ background:radial-gradient(circle at 12px 12px,#222 0 5px,#0000 6px),radial-gradient(circle at calc(100% - 12px) 12px,#222 0 5px,#0000 6px),#e6e0cf}
+#so #soList div{background:#09150e;color:#b4f0c4;border:2px solid #555;border-radius:12px;padding:6px 8px}
+#so .case button{background:#f6f1e3;color:#14140f;text-shadow:none;box-shadow:inset 0 1px 0 #fff,0 3px 0 #c6beaa}
 </style>
 </head>
 <body>
-<div id="unit">
+<div id="unit" class="crema">
   <div class="top">
     <span class="brand">CHORD LAB</span>
     <button class="gear" id="gear" aria-label="Más opciones">
@@ -199,7 +216,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(-
     <button class="btn mag" id="bStrum">RASGUEO</button>
     <button class="btn oli" id="bOctD">OCT −</button>
     <button class="btn oli" id="bOctU">OCT +</button>
-    <button class="btn mag" id="bTheme">TEMA</button>
     <button class="btn oli" id="bBass">BAJO</button>
     <button class="btn mag" id="bEdit">EDITAR</button>
     <button class="btn oli" id="bEco">ECO</button>
@@ -207,16 +223,23 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(-
   </div>
   <label class="bri">BRILLO<input type="range" id="bri" min="-2" max="2" step="0.1" value="0"></label>
 
-  <div class="vol">
+  <div class="vol"><span>VOLUMEN</span>
     <input type="range" id="vol" min="-24" max="6" step="0.1" value="0">
-    <div id="volTxt">VOLUMEN +0.0 dB</div>
+    <div id="volTxt">+0.0 dB</div>
   </div>
   </div>
 </div>
 
-<div id="ed"><span id="edT"></span><div id="edN"></div><div id="edQ"></div><div id="edI"></div><span>BAJO</span><div id="edB"></div><div id="edO" style="grid-template-columns:repeat(3,1fr)"></div><div><button id="edA">AUTO</button><button id="edAll">TODO AUTO</button><button id="edOk" style="grid-column:span 2">LISTO</button></div></div>
+<div id="ed"><div class="case">
+  <div class="lcd" id="edT"></div>
+  <span>NOTA RAÍZ</span><div id="edN"></div>
+  <span>ACORDE</span><div id="edQ"></div>
+  <span>INVERSIÓN</span><div id="edI"></div>
+  <fieldset><legend>BAJO</legend><div id="edB"></div><div id="edO"></div></fieldset>
+  <div class="end"><button id="edA">AUTO</button><button id="edAll">TODO AUTO</button><button id="edOk">LISTO</button></div>
+</div></div>
 
-<div id="so"><span>MIS PROGRESIONES</span><div id="soList"></div><button id="soOk">CERRAR</button></div>
+<div id="so"><div class="case"><span>MIS PROGRESIONES</span><div id="soList"></div><button id="soOk">CERRAR</button></div></div>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -283,7 +306,7 @@ function midis(d,v){
       if(iv.length<4)iv.push(10);
       if(v==='9')iv.push(14);
     }
-    const root=48+S.key+((c[0]-S.key+12)%12)+12*((S.oct||0)+(c[2]||0));
+    const root=55+((c[0]+5)%12)+12*((S.oct||0)+(c[2]||0));
     // inversión: las notas de abajo pasan una octava arriba
     for(let k=0;k<Math.min(c[3]||0,iv.length-1);k++)iv.push(iv.shift()+12);
     const low=root+iv[0];
@@ -298,7 +321,7 @@ function midis(d,v){
 //LOGIC-END
 
 /* ---------- áudio ---------- */
-let lim,ctx,master,bus,filt,send,delay,an,buf;
+let amp,lim,ctx,master,bus,filt,send,delay,an,buf;
 function ensure(){
   if(ctx){if(ctx.state!=='running')ctx.resume();return}
   ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
@@ -314,7 +337,7 @@ function ensure(){
   filt.connect(send);send.connect(delay);delay.connect(fb);fb.connect(delay);delay.connect(master);
   /* amplificador + limitador suave: sube BOOST para más volumen (1 = original) */
   const BOOST=2.5;
-  const amp=ctx.createGain();amp.gain.value=BOOST/4;
+  amp=ctx.createGain();amp.gain.value=BOOST/4;
   lim=ctx.createWaveShaper();
   const curve=new Float32Array(8193);
   for(let i=0;i<curve.length;i++){
@@ -327,7 +350,9 @@ function ensure(){
 }
 function applyVol(){if(master)master.gain.value=Math.pow(10,S.vol/20)*.9}
 function applyFx(){if(!ctx)return;send.gain.value=S.space?.5:0;delay.delayTime.value=60/S.bpm*.75}
-function applyTim(){if(filt)filt.frequency.value=Math.min(16000,TIMBRES[S.tim].lp*Math.pow(2,S.bri))}
+const TRIM={'CUADRADA':-3.8,'TRIANGULO':-2,'SENO':-3,'PAD':.6,'PIANO ELEC':-3.4,'ORGANO':-2,'CAMPANA':2.5,'8 BITS':-4,'SIERRA':-.5};
+function applyTim(){
+  if(amp)amp.gain.value=2.5/4*Math.pow(10,(TRIM[TIMBRES[S.tim].n]||0)/20);if(filt)filt.frequency.value=Math.min(16000,TIMBRES[S.tim].lp*Math.pow(2,S.bri))}
 
 /* piano normal: grabaciones de Salamander Grand Piano, de Alexander Holm (CC BY 3.0)
    https://creativecommons.org/licenses/by/3.0/ - aquí se cambia su velocidad y volumen */
@@ -347,7 +372,7 @@ function voice(m,t0,tm,peak,rel){
   if(tm.real){
     const src=ctx.createBufferSource(),g=ctx.createGain();
     const near=Object.keys(notes).reduce((x,y)=>Math.abs(y-m)<Math.abs(x-m)?y:x,60);
-    src.buffer=notes[near]||null;src.playbackRate.value=Math.pow(2,(m-near)/12);g.gain.value=peak*1.9*Math.pow(10,S.vol/20)/4;
+    src.buffer=notes[near]||null;src.playbackRate.value=Math.pow(2,(m-near)/12);g.gain.value=peak*4.8*Math.pow(10,S.vol/20)/4;
     src.connect(g);g.connect(lim);src.start(t0);
     src.onended=()=>g.disconnect();
     return{stop(t){t=Math.max(t,t0+.08);g.gain.setTargetAtTime(0,t,.08);src.stop(t+.5)}};
@@ -418,7 +443,7 @@ let last='',msg='',msgT,idleT;
 const padEls=[...document.querySelectorAll('.pad')];
 
 function press(id,d){
-  if(editing){openEd(d);return}
+  if(editing)return;
   ensure();
   if(S.hold){
     const old=held.get('hold');
@@ -450,7 +475,9 @@ function flash(t,ms){
 const modeName=()=>S.mode==='maior'?'MAYOR':'MENOR';
 function render(){
   save();
-  padEls.forEach(p=>{const e=p.querySelector('.nm'),n=cname(+p.dataset.d,'');e.textContent=n;e.style.fontSize=n.length>4?'calc(var(--u)*'+(n.length>6?2.6:3.3)+')':''});
+  padEls.forEach(p=>{const e=p.querySelector('.nm'),n=cname(+p.dataset.d,'');const [ac,...bj]=n.split(/\/(?=[A-G])/);e.textContent=ac;
+    if(bj.length){const x=document.createElement('small');x.textContent='/'+bj[0];e.appendChild(x)}
+    e.style.fontSize=ac.length>4?'calc(var(--u)*'+(ac.length>6?3:3.8)+')':''});
   const t=msg||(held.size||last?last:NOTES[S.key]);
   const big=$('#big');big.textContent=t;
   const k=t.length<=2?10:t.length<=4?8:t.length<=6?6.4:5;
@@ -458,7 +485,7 @@ function render(){
   $('#tim').textContent=TIMBRES[S.tim].n;
   $('#tags').textContent=[modeName(),S.arp?'ARP':'',S.space?'ECO':''].filter(Boolean).join(' ');
   $('#vol').value=S.vol;
-  $('#volTxt').textContent='VOLUMEN '+(S.vol>=0?'+':'')+S.vol.toFixed(1)+' dB';
+  $('#volTxt').textContent=''+(S.vol>=0?'+':'')+S.vol.toFixed(1)+' dB';
   $('#bpm').textContent=S.bpm+' BPM';
   $('#dot').style.animationDuration=(60/S.bpm)+'s';
   $('#gear').classList.toggle('on',$('#unit').classList.contains('more'));
@@ -481,6 +508,7 @@ padEls.forEach(p=>{
     press(e.pointerId,+t.dataset.d);
   });
   const up=e=>{finger.delete(e.pointerId);release(e.pointerId)};
+  p.addEventListener('click',()=>{if(editing)openEd(d)});
   p.addEventListener('pointerup',up);p.addEventListener('pointercancel',up);
 });
 
@@ -520,15 +548,12 @@ $('#bpmBox').addEventListener('pointerdown',()=>{S.bpm=BPMS[(BPMS.indexOf(S.bpm)
 $('#vol').addEventListener('input',e=>{S.vol=+e.target.value;applyVol();render()});
 
 /* ---------- extras ---------- */
-const THEMES=[['ROSA','none'],['AZUL','hue-rotate(240deg)'],['VERDE','hue-rotate(150deg)'],['OSCURO','grayscale(.5) brightness(.65)'],['RADIO','none','radio'],['ESPACIAL','none','space'],['CREMA','none','crema']];
-function paintTheme(){const t=THEMES[S.theme]||THEMES[0];$('#unit').style.filter=t[1];const u=$('#unit'),m=u.classList.contains('more');u.className=t[2]||'';u.classList.toggle('more',m)}
 function toggle(id,key){$(id).classList.toggle('on',S[key])}
 $('#bHold').addEventListener('pointerdown',()=>{S.hold=!S.hold;if(!S.hold)release('hold');toggle('#bHold','hold');flash(S.hold?'MANT ON':'MANT OFF')});
 $('#bStrum').addEventListener('pointerdown',()=>{S.strum=!S.strum;toggle('#bStrum','strum');flash(S.strum?'RASG ON':'RASG OFF')});
 function octave(n){S.oct=Math.max(-1,Math.min(2,S.oct+n));refreshHeld();flash('OCT '+(S.oct>0?'+':'')+S.oct)}
 $('#bOctD').addEventListener('pointerdown',()=>octave(-1));
 $('#bOctU').addEventListener('pointerdown',()=>octave(1));
-$('#bTheme').addEventListener('pointerdown',()=>{S.theme=(S.theme+1)%THEMES.length;paintTheme();flash(THEMES[S.theme][0])});
 $('#bBass').addEventListener('pointerdown',()=>{S.bass=(S.bass+1)%3;toggle('#bBass','bass');refreshHeld();flash(BASSN[S.bass])});
 $('#bri').addEventListener('input',e=>{S.bri=+e.target.value;applyTim();save()});
 
@@ -536,7 +561,8 @@ $('#bri').addEventListener('input',e=>{S.bri=+e.target.value;applyTim();save()})
 let editing=false,edPad=0;
 function paintEd(){
   const c=S.custom[edPad];
-  $('#edT').textContent='PAD '+(edPad+1)+': '+cname(edPad,'')+(c?'':' (automático)');
+  const nm=cname(edPad,'');
+  $('#edT').innerHTML='<small>PAD '+(edPad+1)+(c?':':' (AUTO):')+'</small><b'+(nm.length>7?' class="largo"':'')+'>'+nm+'</b>';
   [...$('#edN').children].forEach((b,i)=>b.classList.toggle('on',!!c&&c[0]===i));
   const max=QUAL[c?c[1]:''][1].length-1,inv=Math.min(c&&c[3]||0,max);
   [...$('#edI').children].forEach((b,i)=>{b.classList.toggle('on',i===inv);b.style.visibility=i>max?'hidden':''});
@@ -546,7 +572,8 @@ function paintEd(){
 }
 function setChord(n,q){
   const c=S.custom[edPad]||[0,''];
-  S.custom[edPad]=[n??c[0],q??c[1],c[2]||0,c[3]||0,c[4]??null];
+  const same=(n??c[0])===c[0]&&(q??c[1])===c[1];
+  S.custom[edPad]=[n??c[0],q??c[1],c[2]||0,same?c[3]||0:0,same?c[4]??null:null];
   paintEd();render();
 }
 function ownChord(){
@@ -587,12 +614,12 @@ function paintSongs(){
     const save=btn(ask===i?'¿CAMBIAR?':'GUARDAR',()=>{
       if(g&&ask!==i){ask=i;paintSongs();return} // no borrar sin confirmar
       ask=-1;
-      songs[i]={key:S.key,mode:S.mode,custom:JSON.parse(JSON.stringify(S.custom)),names:padEls.map((p,d)=>cname(d,'')).join('  ')};
+      songs[i]={oct:S.oct,key:S.key,mode:S.mode,custom:JSON.parse(JSON.stringify(S.custom)),names:padEls.map((p,d)=>cname(d,'')).join('  ')};
       try{localStorage.setItem('chordlab-songs',JSON.stringify(songs))}catch(e){}
       paintSongs();
     });
     const load=btn('CARGAR',()=>{
-      S.key=g.key;S.mode=g.mode;S.custom=JSON.parse(JSON.stringify(g.custom));
+      S.key=g.key;S.mode=g.mode;S.oct=g.oct??S.oct;S.custom=JSON.parse(JSON.stringify(g.custom));
       $('#so').style.display='none';flash('CARGADA '+(i+1));
     });
     load.disabled=!g;
@@ -640,7 +667,6 @@ try{
   for(const k in S) if(k!=='jv'&&g&&typeof g[k]===typeof S[k]) S[k]=g[k];
 }catch(e){}
 $('#bri').value=S.bri;
-paintTheme();
 toggle('#bHold','hold');toggle('#bStrum','strum');toggle('#bBass','bass');
 render();fit();loop();
 </script>
