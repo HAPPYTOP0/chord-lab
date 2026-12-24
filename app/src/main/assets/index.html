@@ -73,6 +73,10 @@ input[type=range]::-webkit-slider-runnable-track{height:calc(var(--u)*3.2);borde
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(--u)*6.5);height:calc(var(--u)*5.4);margin-top:calc(var(--u)*-1.1);
   border-radius:calc(var(--u)*1.2);background:linear-gradient(#ece2de,#bcaeab);box-shadow:0 2px 3px #0008}
 #volTxt{text-align:center;font-size:calc(var(--u)*2.1);letter-spacing:.14em;opacity:.7;margin-top:calc(var(--u)*.4)}
+.ext{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*1.6)}
+.ext .btn{padding:0;font-size:calc(var(--u)*2.3)}
+.ext .btn.on{background:#bccd3c;color:#1f2608}
+.bri{display:flex;align-items:center;gap:calc(var(--u)*2);font-size:calc(var(--u)*2.1);font-weight:700}
 </style>
 </head>
 <body>
@@ -120,6 +124,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(-
     <div id="bpmBox"><span id="dot"></span><span id="bpm">72 BPM</span></div>
   </div>
 
+  <div class="ext">
+    <button class="btn oli" id="bHold">MANT.</button>
+    <button class="btn mag" id="bStrum">RASGUEO</button>
+    <button class="btn oli" id="bOctD">OCT −</button>
+    <button class="btn oli" id="bOctU">OCT +</button>
+    <button class="btn mag" id="bTheme">TEMA</button>
+  </div>
+  <label class="bri">BRILLO<input type="range" id="bri" min="-2" max="2" step="0.1" value="0"></label>
+
   <div class="vol">
     <input type="range" id="vol" min="-24" max="6" step="0.1" value="0">
     <div id="volTxt">VOLUME +0.0 dB</div>
@@ -137,9 +150,10 @@ const TIMBRES=[
   {n:'QUADRADA',t:'square',d:[-5,5],a:.01,r:.3,lp:1800},
   {n:'TRIANGULO',t:'triangle',d:[0],a:.01,r:.4,lp:5000},
   {n:'SENO',t:'sine',d:[0],a:.015,r:.45,lp:8000},
-  {n:'PAD',t:'sawtooth',d:[-14,0,14],a:.28,r:1.1,lp:1500}
+  {n:'PAD',t:'sawtooth',d:[-14,0,14],a:.28,r:1.1,lp:1500},
+  {n:'PIANO',t:'sine',d:[0,3],a:.004,r:.3,lp:3500,piano:true}
 ];
-const S={key:11,mode:'maior',tim:0,bpm:72,arp:false,space:false,vol:0,jv:''};
+const S={key:11,mode:'maior',tim:0,bpm:72,arp:false,space:false,vol:0,jv:'',hold:false,strum:false,oct:0,bri:0,theme:0};
 
 const sc=i=>{const s=SCALES[S.mode];return s[i%7]+12*Math.floor(i/7)};
 function idxs(d,v){
@@ -161,7 +175,7 @@ function cname(d,v){
   return r+(maj?(se===11?'maj9':'9'):dim?'m9b5':'m9');
 }
 function midis(d,v){
-  const t=48+S.key;
+  const t=48+S.key+12*(S.oct||0);
   const n=idxs(d,v).map(i=>t+sc(i));
   return [n[0]-12,...n];
 }
@@ -197,20 +211,29 @@ function ensure(){
 }
 function applyVol(){if(master)master.gain.value=Math.pow(10,S.vol/20)*.9}
 function applyFx(){if(!ctx)return;send.gain.value=S.space?.5:0;delay.delayTime.value=60/S.bpm*.75}
-function applyTim(){if(filt)filt.frequency.value=TIMBRES[S.tim].lp}
+function applyTim(){if(filt)filt.frequency.value=Math.min(16000,TIMBRES[S.tim].lp*Math.pow(2,S.bri))}
 
 function voice(m,t0,tm,peak,rel){
   const g=ctx.createGain();
+  g.gain.value=0;
   g.gain.setValueAtTime(0,t0);
-  g.gain.linearRampToValueAtTime(peak,t0+tm.a);
+  g.gain.linearRampToValueAtTime(tm.piano?peak*1.5:peak,t0+tm.a);
+  let wave;
+  if(tm.piano){
+    // armónicos de cuerda y caída natural como un piano
+    const h=new Float32Array([0,1,.5,.3,.22,.12,.08,.05,.03]);
+    wave=ctx.createPeriodicWave(new Float32Array(h.length),h);
+    g.gain.setTargetAtTime(0,t0+tm.a,Math.max(.25,1.1*Math.pow(2,(60-m)/24)));
+  }
   const os=tm.d.map(c=>{
     const o=ctx.createOscillator();
-    o.type=tm.t;o.frequency.value=440*Math.pow(2,(m-69)/12);o.detune.value=c;
+    if(wave)o.setPeriodicWave(wave);else o.type=tm.t;o.frequency.value=440*Math.pow(2,(m-69)/12);o.detune.value=c;
     o.connect(g);o.start(t0);return o;
   });
   g.connect(bus);
   return{stop(t,r){
     r=r||tm.r;
+    t=Math.max(t,t0+.03);
     g.gain.cancelScheduledValues(t);
     g.gain.setTargetAtTime(0,t,r/4);
     os.forEach(o=>o.stop(t+r+.1));
@@ -223,7 +246,7 @@ function startChord(d,v){
   const h={voices:[],timer:null};
   if(!S.arp){
     const pk=.34/Math.sqrt(ms.length*tm.d.length);
-    ms.forEach((m,i)=>h.voices.push(voice(m,t,tm,i===0?pk*1.2:pk)));
+    ms.forEach((m,i)=>h.voices.push(voice(m,t+(S.strum?i*.05:0),tm,i===0?pk*1.2:pk)));
   }else{
     const step=60/S.bpm/2;
     const pat=[ms[0],...ms.slice(1),...ms.slice(1,-1).reverse()];
@@ -249,6 +272,12 @@ const padEls=[...document.querySelectorAll('.pad')];
 
 function press(id,d){
   ensure();
+  if(S.hold){
+    const old=held.get('hold');
+    release('hold');
+    if(old&&old.d===d)return;
+    id='hold';
+  }
   clearTimeout(idleT);
   held.set(id,{d,h:startChord(d,S.jv)});
   padEls[d].classList.add('on');
@@ -271,6 +300,7 @@ function flash(t,ms){
 }
 
 function render(){
+  save();
   padEls.forEach(p=>{p.querySelector('.nm').textContent=cname(+p.dataset.d,'')});
   const t=msg||(held.size||last?last:NOTES[S.key]);
   const big=$('#big');big.textContent=t;
@@ -284,6 +314,8 @@ function render(){
   $('#dot').style.animationDuration=(60/S.bpm)+'s';
   $('#gear').classList.toggle('on',S.space);
 }
+
+function save(){try{localStorage.setItem('chordlab',JSON.stringify(S))}catch(e){}}
 
 /* ---------- pads ---------- */
 padEls.forEach(p=>{
@@ -327,6 +359,17 @@ const BPMS=[60,72,84,96,108,120,140];
 $('#bpmBox').addEventListener('pointerdown',()=>{S.bpm=BPMS[(BPMS.indexOf(S.bpm)+1)%BPMS.length];applyFx();render()});
 $('#vol').addEventListener('input',e=>{S.vol=+e.target.value;applyVol();render()});
 
+/* ---------- extras ---------- */
+const THEMES=[['ROSA','none'],['AZUL','hue-rotate(240deg)'],['VERDE','hue-rotate(150deg)'],['OSCURO','grayscale(.5) brightness(.65)']];
+function toggle(id,key){$(id).classList.toggle('on',S[key])}
+$('#bHold').addEventListener('pointerdown',()=>{S.hold=!S.hold;if(!S.hold)release('hold');toggle('#bHold','hold');flash(S.hold?'MANT ON':'MANT OFF')});
+$('#bStrum').addEventListener('pointerdown',()=>{S.strum=!S.strum;toggle('#bStrum','strum');flash(S.strum?'RASG ON':'RASG OFF')});
+function octave(n){S.oct=Math.max(-1,Math.min(2,S.oct+n));refreshHeld();flash('OCT '+(S.oct>0?'+':'')+S.oct)}
+$('#bOctD').addEventListener('pointerdown',()=>octave(-1));
+$('#bOctU').addEventListener('pointerdown',()=>octave(1));
+$('#bTheme').addEventListener('pointerdown',()=>{S.theme=(S.theme+1)%THEMES.length;$('#unit').style.filter=THEMES[S.theme][1];flash(THEMES[S.theme][0])});
+$('#bri').addEventListener('input',e=>{S.bri=+e.target.value;applyTim();save()});
+
 /* ---------- teclado (teste no PC) ---------- */
 addEventListener('keydown',e=>{if(e.repeat)return;const n=+e.key;if(n>=1&&n<=7)press('k'+n,n-1)});
 addEventListener('keyup',e=>{const n=+e.key;if(n>=1&&n<=7)release('k'+n)});
@@ -360,6 +403,13 @@ function loop(){
   c2.stroke();
 }
 
+try{
+  const g=JSON.parse(localStorage.getItem('chordlab'));
+  for(const k in S) if(k!=='jv'&&g&&typeof g[k]===typeof S[k]) S[k]=g[k];
+}catch(e){}
+$('#bri').value=S.bri;
+$('#unit').style.filter=(THEMES[S.theme]||THEMES[0])[1];
+toggle('#bHold','hold');toggle('#bStrum','strum');
 render();fit();loop();
 </script>
 </body>
