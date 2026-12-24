@@ -182,7 +182,17 @@ function ensure(){
   send=ctx.createGain();
   bus.connect(filt);filt.connect(master);
   filt.connect(send);send.connect(delay);delay.connect(fb);fb.connect(delay);delay.connect(master);
-  master.connect(comp);comp.connect(an);an.connect(ctx.destination);
+  /* amplificador + limitador suave: sube BOOST para más volumen (1 = original) */
+  const BOOST=2.5;
+  const amp=ctx.createGain();amp.gain.value=BOOST/4;
+  const lim=ctx.createWaveShaper();
+  const curve=new Float32Array(8193);
+  for(let i=0;i<curve.length;i++){
+    const x=(i/4096-1)*4,m=Math.abs(x);
+    curve[i]=Math.sign(x)*(m<=.7?m:.7+.29*Math.tanh((m-.7)/.29));
+  }
+  lim.curve=curve;lim.oversample='2x';
+  master.connect(comp);comp.connect(amp);amp.connect(lim);lim.connect(an);an.connect(ctx.destination);
   applyVol();applyFx();applyTim();
 }
 function applyVol(){if(master)master.gain.value=Math.pow(10,S.vol/20)*.9}
