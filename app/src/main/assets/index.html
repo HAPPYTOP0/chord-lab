@@ -77,10 +77,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(-
 .ext .btn{padding:0;font-size:calc(var(--u)*2.3)}
 .ext .btn.on{background:#bccd3c;color:#1f2608}
 .bri{display:flex;align-items:center;gap:calc(var(--u)*2);font-size:calc(var(--u)*2.1);font-weight:700}
-:is(#ed,#jo){position:fixed;inset:0;overflow:auto;z-index:5;display:none;flex-direction:column;justify-content:safe center;gap:10px;padding:16px;background:#1f1419f5;color:#fff;font:700 16px system-ui,sans-serif;text-align:center}
-:is(#ed,#jo) div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-:is(#ed,#jo) button{min-height:46px;border:0;border-radius:10px;background:#5f5658;color:#fff;font:700 15px system-ui,sans-serif}
-:is(#ed,#jo) button.on{background:#bccd3c;color:#1f2608}
+:is(#ed,#jo,#tm){position:fixed;inset:0;overflow:auto;z-index:5;display:none;flex-direction:column;justify-content:safe center;gap:10px;padding:16px;background:#1f1419f5;color:#fff;font:700 16px system-ui,sans-serif;text-align:center}
+:is(#ed,#jo,#tm) div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+:is(#ed,#jo,#tm) button{min-height:46px;border:0;border-radius:10px;background:#5f5658;color:#fff;font:700 15px system-ui,sans-serif}
+:is(#ed,#jo,#tm) button.on{background:#bccd3c;color:#1f2608}
 #box{display:contents}
 /* tema crema */
 #unit.crema{background:#0b0d0c;padding:calc(var(--u)*2);gap:calc(var(--u)*2);color:#3a3a34;border-radius:calc(var(--u)*4)}
@@ -116,10 +116,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(-
 .more .bri{display:grid!important}
 #unit:not(.more) .row{max-height:calc(var(--u)*46)}
 #unit:not(.more) .pad{font-size:calc(var(--u)*5.6)}
-:is(#ed,#jo),:is(#ed,#jo) *{touch-action:pan-y}
-:is(#ed,#jo){gap:8px!important;padding:12px!important}
-:is(#ed,#jo) div{gap:6px}
-:is(#ed,#jo) button{min-height:36px;font-size:14px}
+:is(#ed,#jo,#tm),:is(#ed,#jo,#tm) *{touch-action:pan-y}
+:is(#ed,#jo,#tm){gap:8px!important;padding:12px!important}
+:is(#ed,#jo,#tm) div{gap:6px}
+:is(#ed,#jo,#tm) button{min-height:36px;font-size:14px}
 #edN{grid-template-columns:repeat(6,1fr)!important}
 #edQ{grid-template-columns:repeat(5,1fr)!important}
 #edB{grid-template-columns:repeat(7,1fr)!important}
@@ -132,19 +132,19 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(-
 #so button{min-height:40px;padding:0 10px;border:0;border-radius:8px;background:#5f5658;color:#fff;font:700 13px system-ui,sans-serif}
 #so button:disabled{opacity:.3}
 /* editor crema */
-:is(#ed,#jo){background:#2a2224!important;padding:8px!important;justify-content:flex-start!important}
-:is(#ed,#jo) .case{display:flex;flex-direction:column;gap:5px;margin:auto 0;width:100%;max-width:440px;align-self:center;padding:14px 10px;border:6px solid #0e0e0e;border-radius:24px;color:#1a1a16;font:600 11px ui-monospace,monospace;letter-spacing:1px;
+:is(#ed,#jo,#tm){background:#2a2224!important;padding:8px!important;justify-content:flex-start!important}
+:is(#ed,#jo,#tm) .case{display:flex;flex-direction:column;gap:5px;margin:auto 0;width:100%;max-width:440px;align-self:center;padding:14px 10px;border:6px solid #0e0e0e;border-radius:24px;color:#1a1a16;font:600 11px ui-monospace,monospace;letter-spacing:1px;
  background:radial-gradient(circle at 12px 12px,#222 0 5px,#0000 6px),radial-gradient(circle at calc(100% - 12px) 12px,#222 0 5px,#0000 6px),#e6e0cf}
-:is(#ed,#jo) .lcd{display:block;align-self:center;width:72%;padding:14px 4px;margin-bottom:2px;border-radius:14px;border:3px solid #555;background:#09150e;color:#b4f0c4;text-shadow:0 0 8px #6fd89088}
-:is(#ed,#jo) .lcd small{display:block;opacity:.7;font-size:11px}
-:is(#ed,#jo) .lcd b{display:block;font-size:30px;letter-spacing:0;white-space:nowrap}
-:is(#ed,#jo) .lcd b.largo{font-size:23px}
-:is(#ed,#jo) .case div:not(.lcd){gap:5px}
-:is(#ed,#jo) .case button{min-height:clamp(30px,5.2vh,44px);padding:0 2px;border-radius:8px;background:#f6f1e3;color:#14140f;font:700 13px system-ui,sans-serif;box-shadow:inset 0 1px 0 #fff,0 3px 0 #c6beaa}
-:is(#ed,#jo) .case button.on{background:#7fa882;color:#fff;box-shadow:inset 0 0 0 2px #5d8462,0 3px 0 #c6beaa}
-:is(#ed,#jo) fieldset{border:1.5px solid #aaa28f;border-radius:12px;padding:4px 6px 8px;display:flex;flex-direction:column;gap:6px;min-width:0}
-:is(#ed,#jo) legend{padding:0 8px;margin:0 auto}
-:is(#ed,#jo) .end{display:grid!important;grid-template-columns:repeat(3,1fr)!important;margin-top:3px}
+:is(#ed,#jo,#tm) .lcd{display:block;align-self:center;width:72%;padding:14px 4px;margin-bottom:2px;border-radius:14px;border:3px solid #555;background:#09150e;color:#b4f0c4;text-shadow:0 0 8px #6fd89088}
+:is(#ed,#jo,#tm) .lcd small{display:block;opacity:.7;font-size:11px}
+:is(#ed,#jo,#tm) .lcd b{display:block;font-size:30px;letter-spacing:0;white-space:nowrap}
+:is(#ed,#jo,#tm) .lcd b.largo{font-size:23px}
+:is(#ed,#jo,#tm) .case div:not(.lcd){gap:5px}
+:is(#ed,#jo,#tm) .case button{min-height:clamp(30px,5.2vh,44px);padding:0 2px;border-radius:8px;background:#f6f1e3;color:#14140f;font:700 13px system-ui,sans-serif;box-shadow:inset 0 1px 0 #fff,0 3px 0 #c6beaa}
+:is(#ed,#jo,#tm) .case button.on{background:#7fa882;color:#fff;box-shadow:inset 0 0 0 2px #5d8462,0 3px 0 #c6beaa}
+:is(#ed,#jo,#tm) fieldset{border:1.5px solid #aaa28f;border-radius:12px;padding:4px 6px 8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+:is(#ed,#jo,#tm) legend{padding:0 8px;margin:0 auto}
+:is(#ed,#jo,#tm) .end{display:grid!important;grid-template-columns:repeat(3,1fr)!important;margin-top:3px}
 #edI{grid-template-columns:repeat(4,1fr)!important}
 #edO{grid-template-columns:repeat(3,1fr)!important}
 /* pads más altos, botones agrupados, barras alineadas y luz */
@@ -207,6 +207,9 @@ body{background:#050706!important}
 .crema .vol input[type=range]::-webkit-slider-runnable-track{height:calc(var(--u)*5.6);border-radius:calc(var(--u)*3);background:#1a1916;border:calc(var(--u)*.9) solid #cfc7b3;box-shadow:0 0 0 1px #77725f,inset 0 2px 4px #000}
 .crema .vol input[type=range]::-webkit-slider-thumb{width:calc(var(--u)*8.5);height:calc(var(--u)*7);margin-top:calc(var(--u)*-1.6);background:linear-gradient(90deg,#0000 47%,#777263 49% 51%,#0000 53%),linear-gradient(#eee8d8,#c4bca8);box-shadow:0 3px 4px #0009}
 .crema .vol #volTxt{text-align:right;opacity:1;color:#22211c}
+#tm #tmL{display:grid;grid-template-columns:repeat(2,1fr)}
+#tm .lcd b{font-size:25px}
+#tm .case button{min-height:clamp(34px,5.6vh,46px)}
 </style>
 </head>
 <body>
@@ -290,6 +293,7 @@ body{background:#050706!important}
   <span>TIPO DE ACORDE</span><div id="joQ"></div>
   <div class="end"><button id="joA">TODO AUTO</button><button id="joOk" style="grid-column:span 2">LISTO</button></div>
 </div></div>
+<div id="tm"><div class="case"><div class="lcd" id="tmT"></div><div id="tmL"></div><div class="end"><button id="tmOk" style="grid-column:span 3">LISTO</button></div></div></div>
 <div id="so"><div class="case"><span>MIS PROGRESIONES</span><div id="soList"></div><button id="soOk">CERRAR</button></div></div>
 
 <script>
@@ -661,7 +665,6 @@ joy.addEventListener('pointerup',jend);joy.addEventListener('pointercancel',jend
   b.addEventListener('pointerup',up);
   b.addEventListener('pointercancel',()=>clearTimeout(tm));
 })();
-$('#bTim').addEventListener('pointerdown',()=>{S.tim=(S.tim+1)%TIMBRES.length;applyTim();refreshHeld();render()});
 $('#bMode').addEventListener('pointerdown',()=>{S.mode=S.mode==='maior'?'menor':'maior';flash(modeName())});
 $('#gear').addEventListener('pointerdown',()=>{$('#unit').classList.toggle('more');render();fit()});
 $('#bEco').addEventListener('pointerdown',()=>{S.space=!S.space;applyFx();flash(S.space?'ECO ON':'ECO OFF')});
@@ -769,6 +772,22 @@ KINDS.forEach(q=>addBtn('#joQ',QUAL[q][0],()=>{S.joy[dir]={q};paintJo();save()})
 $('#joA').addEventListener('click',()=>{S.joy={};paintJo();save()});
 $('#joOk').addEventListener('click',()=>{$('#jo').style.display='none'});
 $('#bJoy').addEventListener('click',()=>{[...held.keys()].forEach(release);paintJo();$('#jo').style.display='flex'});
+
+/* ---------- lista de sonidos ---------- */
+let tmTimer;
+function paintTm(){
+  $('#tmT').innerHTML='<small>SONIDO:</small><b>'+TIMBRES[S.tim].n+'</b>';
+  [...$('#tmL').children].forEach((b,i)=>b.classList.toggle('on',i===S.tim));
+}
+function preview(){ // acorde de prueba con el pad 1
+  clearTimeout(tmTimer);release('prueba');
+  const hold=S.hold,ed=editing;S.hold=editing=false;
+  press('prueba',0);S.hold=hold;editing=ed;
+  tmTimer=setTimeout(()=>release('prueba'),1100);
+}
+TIMBRES.forEach((t,i)=>addBtn('#tmL',t.n,()=>{S.tim=i;applyTim();preview();paintTm();render()}));
+$('#bTim').addEventListener('click',()=>{[...held.keys()].forEach(release);paintTm();$('#tm').style.display='flex'});
+$('#tmOk').addEventListener('click',()=>{clearTimeout(tmTimer);release('prueba');$('#tm').style.display='none';flash(TIMBRES[S.tim].n)});
 
 /* ---------- teclado (teste no PC) ---------- */
 addEventListener('keydown',e=>{if(e.repeat)return;const n=+e.key;if(n>=1&&n<=7)press('k'+n,n-1)});
