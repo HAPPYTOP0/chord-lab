@@ -15,6 +15,15 @@ android {
         versionName = "1.0"
     }
 
+    // misma firma en cada compilación, para actualizar sin desinstalar
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("chordlab.keystore")
+            storePassword = "android"
+            keyAlias = "chordlab"
+            keyPassword = "android"
+        }
+    }
     buildTypes {
         release {
             isMinifyEnabled = false
