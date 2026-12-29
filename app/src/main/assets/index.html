@@ -224,7 +224,7 @@ body{background:#050706!important}
 #kb .bk{height:58%;z-index:2;background:linear-gradient(#111,#2a2822);border-radius:0 0 calc(var(--u)*1) calc(var(--u)*1);box-shadow:inset 0 calc(var(--u)*-1) 0 #4a473e,0 2px 3px #0008}
 #kb .wk.on{background:#cde8c9;box-shadow:inset 0 calc(var(--u)*-.4) 0 #7fa882}
 #kb .bk.on{background:#5f9a6b}
-.kbc{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*2);flex:none}
+.kbc{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--u)*1.4);flex:none}
 .kbc button{height:calc(var(--u)*9.5)}
 #unit.keys #tags{visibility:visible}
 #unit.keys #big{text-align:center;line-height:1.1;overflow-wrap:anywhere}
@@ -257,6 +257,16 @@ body{background:#050706!important}
 #unit.crema .kbar #kScroll{flex:1;min-width:0;width:auto}
 .kbar button{flex:none;width:calc(var(--u)*19);height:calc(var(--u)*7);border:1.5px solid #8f8874;border-radius:calc(var(--u)*2);background:linear-gradient(#ece6d6,#ddd5c1);color:#16160f;font:700 calc(var(--u)*2.8) system-ui,sans-serif;box-shadow:inset 0 2px 0 #fffaf0,0 calc(var(--u)*.8) 0 #a9a18e}
 #unit.keys.more .kbar button{height:calc(var(--u)*5)}
+.kbc button{padding:0;font-size:calc(var(--u)*2.7)!important;white-space:nowrap}
+/* con la tuerca cerrada, el teclado aprovecha el alto libre de la pantalla */
+#unit.keys:not(.more) #box{flex:0 1 auto;min-height:0}
+#unit.keys:not(.more) #kbw{flex:0 1 calc(var(--u)*104)}
+#tm .env{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:8px;text-align:left}
+#tm .env input{width:100%;min-width:0;height:34px;accent-color:#5d8462;touch-action:none}
+#tm .case button{min-height:clamp(28px,3.8vh,40px)!important}
+#tm .env input[type=range]{-webkit-appearance:none;appearance:none;background:none;opacity:1;display:block}
+#tm .env input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:8px;background:#1a1916;border:2px solid #cfc7b3;box-shadow:0 0 0 1px #77725f}
+#tm .env input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:26px;margin-top:-8px;border-radius:7px;background:linear-gradient(#f6f1e3,#c4bca8);border:1px solid #77725f;box-shadow:0 2px 3px #0008}
 </style>
 </head>
 <body>
@@ -299,8 +309,8 @@ body{background:#050706!important}
     </div>
   </div>
 
-  <div id="kbw"><div id="kb"></div><div class="kbar"><input type="range" id="kScroll" min="0" max="100" step="1" value="0" aria-label="Mover teclado"><button id="kRows">2 FILAS</button></div>
-    <div class="kbc"><button id="kOd">OCT −</button><button id="kSus">SUSTAIN</button><button id="kHold">HOLD</button><button id="kOu">OCT +</button></div></div>
+  <div id="kbw"><div id="kb"></div><div class="kbar"><input type="range" id="kScroll" min="0" max="100" step="1" value="0" aria-label="Mover teclado"></div>
+    <div class="kbc"><button id="kOd">OCT −</button><button id="kSus">SUSTAIN</button><button id="kHold">HOLD</button><button id="kOu">OCT +</button><button id="kRows">2 FILAS</button></div></div>
   <div class="ctl">
     <button class="btn mag" id="bKey">TONO</button>
     <button class="btn oli" id="bTim">TIMBRE</button>
@@ -320,6 +330,7 @@ body{background:#050706!important}
     <button class="btn oli" id="bJoy">JOYSTICK</button>
     <button class="btn mag" id="bRev">REVERB</button>
     <button class="btn oli" id="bCho" style="grid-column:span 2">CHORUS</button>
+    <button class="btn oli" id="bMet" style="grid-column:span 3">METRÓNOMO</button>
   </div>
   <label class="bri">BRILLO<input type="range" id="bri" min="-2" max="2" step="0.1" value="0"></label>
 
@@ -345,7 +356,12 @@ body{background:#050706!important}
   <span>TIPO DE ACORDE</span><div id="joQ"></div>
   <div class="end"><button id="joA">TODO AUTO</button><button id="joOk" style="grid-column:span 2">LISTO</button></div>
 </div></div>
-<div id="tm"><div class="case"><div class="lcd" id="tmT"></div><div id="tmL"></div><div class="end"><button id="tmOk" style="grid-column:span 3">LISTO</button></div></div></div>
+<div id="tm"><div class="case"><div class="lcd" id="tmT"></div><div id="tmL"></div>
+  <label class="env">ACORDES<input type="range" id="tmVc" min="0" max="1" step="0.05"></label>
+  <label class="env">MELODÍA<input type="range" id="tmVm" min="0" max="1" step="0.05"></label>
+  <label class="env">ATAQUE<input type="range" id="tmA" min="0" max="1.5" step="0.05"></label>
+  <label class="env">DURACIÓN<input type="range" id="tmR" min="0" max="3" step="0.1"></label>
+  <div class="end"><button id="tmN" style="grid-column:span 3">ATAQUE Y DURACIÓN NORMAL</button></div><div class="end"><button id="tmOk" style="grid-column:span 3">LISTO</button></div></div></div>
 <div id="sq"><div class="case"><div class="lcd" id="sqT"></div>
   <span>TOCA LOS ACORDES EN ORDEN</span><div id="sqP"></div>
   <span>TIEMPOS POR ACORDE</span><div id="sqB"></div>
@@ -378,7 +394,7 @@ const TIMBRES=[
   {n:'PIANO RETRO',t:'sine',d:[0,5],a:.006,r:.45,lp:4500,dec:1.3,h:[0,1,.32,.05,.12,0,0,.03]},
   {n:'CRISTAL',t:'sine',d:[0,6],a:.003,r:1.6,lp:12000,dec:.9,h:[0,1,0,0,0,.4,0,0,0,.22,0,0,.12]}
 ];
-const S={key:11,mode:'maior',tim:0,bpm:72,arp:false,space:false,vol:0,jv:'',hold:false,strum:false,oct:0,bri:0,theme:6,bass:0,seq:[],beats:4,keys:false,kbOct:0,kbOff:0,rows:false,rev:false,cho:false,custom:{},joy:{}};
+const S={key:11,mode:'maior',tim:0,bpm:72,arp:false,space:false,vol:0,jv:'',hold:false,strum:false,oct:0,bri:0,theme:6,bass:0,seq:[],beats:4,keys:false,kbOct:0,kbOff:0,atk:0,rel:0,vch:1,vmel:1,rows:false,rev:false,cho:false,custom:{},joy:{}};
 const QUAL={'':['Mayor',[0,4,7]],m:['Menor',[0,3,7]],'7':['7',[0,4,7,10]],m7:['m7',[0,3,7,10]],maj7:['maj7',[0,4,7,11]],sus2:['sus2',[0,2,7]],sus4:['sus4',[0,5,7]],dim:['dim',[0,3,6]],aug:['Aug',[0,4,8]],'6':['6',[0,4,7,9]],m6:['m6',[0,3,7,9]],add9:['add9',[0,4,7,14]],m9:['m9',[0,3,7,10,14]],'11':['11',[0,7,10,14,17]],'13':['13',[0,4,7,10,14,21]]};
 const EXT=['add9','m9','11','13'];
 /* tipos combinados, p. ej. 'dim+m7' */
@@ -580,8 +596,8 @@ function applyTim(){
 function balance(){
   if(!pre1)return;
   const v=S.keys&&held.has('hold')?.5:1;
-  pre1.gain.setTargetAtTime(v,ctx.currentTime,.05);
-  pre2.gain.setTargetAtTime(v===1?1:.7,ctx.currentTime,.05);
+  pre1.gain.setTargetAtTime(v*S.vch,ctx.currentTime,.05);
+  pre2.gain.setTargetAtTime((v===1?1:.7)*S.vmel,ctx.currentTime,.05);
 }
 
 /* piano normal: grabaciones de Salamander Grand Piano, de Alexander Holm (CC BY 3.0)
@@ -599,13 +615,19 @@ Object.entries(PIANO).forEach(([m,b64])=>{
 });
 
 function voice(m,t0,tm,peak,rel,keys){
+  // ataque y duración que elige el usuario (0 = el sonido original)
+  const A=tm===BASS?0:S.atk,R=tm===BASS?0:S.rel;
+  if(A||R)tm={...tm,a:tm.a+A,r:tm.r+R};
+  const hold=(p,t)=>{if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(t);else p.cancelScheduledValues(t)};
   if(tm.real){
     const src=ctx.createBufferSource(),g=ctx.createGain();
     const near=Object.keys(notes).reduce((x,y)=>Math.abs(y-m)<Math.abs(x-m)?y:x,60);
-    src.buffer=notes[near]||null;src.playbackRate.value=Math.pow(2,(m-near)/12);g.gain.value=peak*4.8*Math.pow(10,S.vol/20)/4*(keys&&held.has('hold')?.7:1);
-    src.connect(g);g.connect(keys?lim:pre1);src.start(t0);
+    src.buffer=notes[near]||null;src.playbackRate.value=Math.pow(2,(m-near)/12);g.gain.value=peak*4.8*Math.pow(10,S.vol/20)/4;
+    const lvl=g.gain.value;
+    if(A){g.gain.value=0;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(lvl,t0+A)}
+    src.connect(g);g.connect(keys?pre2:pre1);src.start(t0);
     src.onended=()=>g.disconnect();
-    return{stop(t){t=Math.max(t,t0+.08);g.gain.setTargetAtTime(0,t,.08);src.stop(t+.5)}};
+    return{stop(t){t=Math.max(t,t0+.08);hold(g.gain,t);g.gain.setTargetAtTime(0,t,.08+R/4);src.stop(t+.5+R)}};
   }
   const g=ctx.createGain();
   g.gain.value=0;
@@ -628,7 +650,7 @@ function voice(m,t0,tm,peak,rel,keys){
   return{stop(t,r){
     r=r||tm.r;
     t=Math.max(t,t0+.03);
-    g.gain.cancelScheduledValues(t);
+    hold(g.gain,t);
     g.gain.setTargetAtTime(0,t,r/4);
     os.forEach(o=>o.stop(t+r+.1));
     setTimeout(()=>g.disconnect(),(r+.4)*1000);
@@ -891,6 +913,7 @@ $('#bJoy').addEventListener('click',()=>{[...held.keys()].forEach(release);paint
 /* ---------- lista de sonidos ---------- */
 let tmTimer;
 function paintTm(){
+  $('#tmVc').value=S.vch;$('#tmVm').value=S.vmel;$('#tmA').value=S.atk;$('#tmR').value=S.rel;
   $('#tmT').innerHTML='<small>SONIDO:</small><b>'+TIMBRES[S.tim].n+'</b>';
   [...$('#tmL').children].forEach((b,i)=>b.classList.toggle('on',i===S.tim));
 }
@@ -903,6 +926,12 @@ function preview(){ // acorde de prueba con el pad 1
 }
 TIMBRES.forEach((t,i)=>addBtn('#tmL',t.n,()=>{S.tim=i;applyTim();preview();paintTm();render()}));
 $('#bTim').addEventListener('click',()=>{[...held.keys()].filter(k=>k!=='hold').forEach(release);paintTm();$('#tm').style.display='flex'});
+[['#tmA','atk'],['#tmR','rel']].forEach(([id,k])=>{
+  $(id).addEventListener('input',e=>{S[k]=+e.target.value;save()});
+  $(id).addEventListener('change',preview);
+});
+[['#tmVc','vch'],['#tmVm','vmel']].forEach(([id,k])=>$(id).addEventListener('input',e=>{S[k]=+e.target.value;ensure();balance();save()}));
+$('#tmN').addEventListener('click',()=>{S.atk=S.rel=0;paintTm();save();preview()});
 $('#tmOk').addEventListener('click',()=>{clearTimeout(tmTimer);release('prueba');$('#tm').style.display='none';flash(TIMBRES[S.tim].n)});
 
 $('#bRev').addEventListener('pointerdown',()=>{S.rev=!S.rev;ensure();applyRev();flash(S.rev?'REV ON':'REV OFF')});
@@ -923,7 +952,7 @@ function kbLayout(){
       k.style.left=`calc(${l}% - var(--off, 0%))`;k.style.top='0';k.style.height=white?'100%':'58%';k.style.bottom='';
     }
   });
-  $('#kScroll').style.visibility=S.rows?'hidden':'';
+  $('.kbar').style.display=S.rows?'none':'';
   $('#kRows').textContent=S.rows?'1 FILA':'2 FILAS';
 }
 function kbPaint(){
@@ -1033,6 +1062,7 @@ function seqPlay(){
   ensure();seqStop();
   [...held.keys()].forEach(release);
   seqOn=true;seqI=0;seqTim=S.tim;seqNext=ctx.currentTime;seqStep();
+  if(metOn){metNext=ctx.currentTime;metBeat=0} // el clic arranca junto con AUTO
 }
 function seqStop(){
   const was=seqOn;seqOn=false;clearTimeout(seqT);
@@ -1062,6 +1092,27 @@ $('#bpNo').addEventListener('click',()=>{$('#bp').style.display='none'});
 $('#bpOk').addEventListener('click',()=>{
   $('#bp').style.display='none';
   if(typed){S.bpm=+typed;ensure();applyFx();refreshHeld();render();flash(S.bpm+' BPM')}
+});
+
+/* ---------- metrónomo: sigue el BPM, con acento cada 4 tiempos ---------- */
+let metOn=false,metT,metNext=0,metBeat=0,metClicks=0;
+function metClick(t,strong){
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.frequency.value=strong?1760:1175;
+  g.gain.setValueAtTime(strong?.5:.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);
+  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.06);metClicks++;
+}
+function metTick(){ // programa los clics un poco antes para que sean exactos
+  if(metNext<ctx.currentTime)metNext=ctx.currentTime+.02;
+  while(metNext<ctx.currentTime+.12){
+    if(!document.hidden)metClick(metNext,metBeat%4===0);
+    metNext+=60/S.bpm;metBeat++;
+  }
+}
+$('#bMet').addEventListener('click',()=>{
+  ensure();metOn=!metOn;clearInterval(metT);
+  if(metOn){metNext=ctx.currentTime+.05;metBeat=0;metT=setInterval(metTick,30)}
+  $('#bMet').classList.toggle('on',metOn);flash(metOn?'METRO ON':'METRO OFF');
 });
 
 /* ---------- teclado (teste no PC) ---------- */
